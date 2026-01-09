@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Loan Calculator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-content">
+                <h1><i class="fas fa-calculator"></i> Smart Loan Calculator</h1>
+                <p class="subtitle">Adjust using buttons or type directly</p>
+            </div>
+            <div class="header-stats">
+                <div class="stat">
+                    <span class="stat-value" id="currentEmi">₹21,748</span>
+                    <span class="stat-label">Monthly EMI</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="dashboard-content">
+            <!-- Left Panel - Input Controls -->
+            <div class="panel input-panel">
+                <div class="panel-header">
+                    <h2><i class="fas fa-sliders-h"></i> Loan Parameters</h2>
+                    <div class="panel-actions">
+                        <button class="action-btn reset-btn" id="resetBtn">
+                            <i class="fas fa-redo"></i> Reset All
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Loan Amount Card -->
+                <div class="control-card">
+                    <div class="control-header">
+                        <div class="control-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <div class="control-title">
+                            <h3>Loan Amount</h3>
+                            <p class="control-subtitle">Adjust using buttons or type</p>
+                        </div>
+                    </div>
+                    
+                    <div class="input-container">
+                        <div class="input-with-buttons">
+                            <div class="currency-prefix">₹</div>
+                            <input type="number" class="value-input" id="loanAmountInput" 
+                                   min="100000" max="50000000" step="100000" value="2500000">
+                            <div class="input-controls">
+                                <button class="input-btn increment" id="loanIncrementBtn">
+                                    <i class="fas fa-chevron-up"></i>
+                                </button>
+                                <button class="input-btn decrement" id="loanDecrementBtn">
+                                    <i class="fas fa-chevron-down"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="input-value-display">
+                            <span id="loanAmountDisplay">₹25,00,000</span>
+                        </div>
+                    </div>
+
+                    <div class="slider-container">
+                        <div class="range-labels">
+                            <span class="range-min">₹1 Lakh</span>
+                            <span class="range-max">₹5 Crore</span>
+                        </div>
+                        <input type="range" class="slider" id="loanAmountSlider" 
+                               min="100000" max="50000000" step="100000" value="2500000">
+                    </div>
+
+                    <div class="quick-buttons">
+                        <button class="quick-btn" data-action="decrease" data-value="1000000">
+                            - ₹1 Lakh
+                        </button>
+                        <button class="quick-btn" data-action="decrease" data-value="100000">
+                            - ₹10k
+                        </button>
+                        <button class="quick-btn" data-action="increase" data-value="100000">
+                            + ₹10k
+                        </button>
+                        <button class="quick-btn" data-action="increase" data-value="1000000">
+                            + ₹1 Lakh
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Interest Rate Card -->
+                <div class="control-card">
+                    <div class="control-header">
+                        <div class="control-icon interest">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                        <div class="control-title">
+                            <h3>Interest Rate</h3>
+                            <p class="control-subtitle">Annual rate (%)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="input-container">
+                        <div class="input-with-buttons">
+                            <input type="number" class="value-input" id="interestRateInput" 
+                                   min="1" max="20" step="0.1" value="8.5">
+                            <div class="input-controls">
+                                <button class="input-btn increment" id="interestIncrementBtn">
+                                    <i class="fas fa-chevron-up"></i>
+                                </button>
+                                <button class="input-btn decrement" id="interestDecrementBtn">
+                                    <i class="fas fa-chevron-down"></i>
+                                </button>
+                            </div>
+                            <div class="percent-suffix">%</div>
+                        </div>
+                        <div class="input-value-display">
+                            <span id="interestRateDisplay">8.5% per year</span>
+                        </div>
+                    </div>
+
+                    <div class="slider-container">
+                        <div class="range-labels">
+                            <span class="range-min">1%</span>
+                            <span class="range-max">20%</span>
+                        </div>
+                        <input type="range" class="slider" id="interestRateSlider" 
+                               min="1" max="20" step="0.1" value="8.5">
+                    </div>
+
+                    <div class="quick-buttons">
+                        <button class="quick-btn" data-action="decrease" data-value="1">
+                            - 1%
+                        </button>
+                        <button class="quick-btn" data-action="decrease" data-value="0.5">
+                            - 0.5%
+                        </button>
+                        <button class="quick-btn" data-action="increase" data-value="0.5">
+                            + 0.5%
+                        </button>
+                        <button class="quick-btn" data-action="increase" data-value="1">
+                            + 1%
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tenure Card -->
+                <div class="control-card">
+                    <div class="control-header">
+                        <div class="control-icon tenure">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div class="control-title">
+                            <h3>Loan Tenure</h3>
+                            <p class="control-subtitle">Loan duration</p>
+                        </div>
+                        <div class="tenure-toggle">
+                            <button class="toggle-btn active" data-unit="years" id="yearsToggle">
+                                Years
+                            </button>
+                            <button class="toggle-btn" data-unit="months" id="monthsToggle">
+                                Months
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="input-container">
+                        <div class="input-with-buttons">
+                            <input type="number" class="value-input" id="tenureInput" 
+                                   min="1" max="30" step="1" value="20">
+                            <div class="input-controls">
+                                <button class="input-btn increment" id="tenureIncrementBtn">
+                                    <i class="fas fa-chevron-up"></i>
+                                </button>
+                                <button class="input-btn decrement" id="tenureDecrementBtn">
+                                    <i class="fas fa-chevron-down"></i>
+                                </button>
+                            </div>
+                            <div class="unit-suffix" id="tenureUnitSuffix">Years</div>
+                        </div>
+                        <div class="input-value-display">
+                            <span id="tenureDisplay">20 Years (240 Months)</span>
+                        </div>
+                    </div>
+
+                    <div class="slider-container">
+                        <div class="range-labels">
+                            <span class="range-min" id="tenureMin">1 Year</span>
+                            <span class="range-max" id="tenureMax">30 Years</span>
+                        </div>
+                        <input type="range" class="slider" id="tenureSlider" 
+                               min="1" max="30" step="1" value="20">
+                    </div>
+
+                    <div class="quick-buttons">
+                        <button class="quick-btn" data-action="decrease" data-value="5">
+                            - 5 Years
+                        </button>
+                        <button class="quick-btn" data-action="decrease" data-value="1">
+                            - 1 Year
+                        </button>
+                        <button class="quick-btn" data-action="increase" data-value="1">
+                            + 1 Year
+                        </button>
+                        <button class="quick-btn" data-action="increase" data-value="5">
+                            + 5 Years
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Calculate Button -->
+                <div class="calculate-container">
+                    <button class="calculate-btn" id="calculateBtn">
+                        <i class="fas fa-sync-alt"></i>
+                        <span>Update Calculation</span>
+                    </button>
+                    <p class="calculation-note">
+                        Results update automatically as you type or adjust
+                    </p>
+                </div>
+            </div>
+
+            <!-- Right Panel - Results -->
+            <div class="panel result-panel">
+                <div class="panel-header">
+                    <h2><i class="fas fa-chart-pie"></i> Loan Summary</h2>
+                    <div class="last-updated" id="lastUpdated">
+                        Updated just now
+                    </div>
+                </div>
+
+                <!-- EMI Result Card -->
+                <div class="result-card emi-card">
+                    <div class="result-card-header">
+                        <h3><i class="fas fa-calendar-check"></i> Monthly EMI</h3>
+                        <div class="result-card-badge primary">
+                            <i class="fas fa-rupee-sign"></i>
+                        </div>
+                    </div>
+                    <div class="result-main">
+                        <div class="result-amount" id="emiResult">₹21,748</div>
+                        <div class="result-subtitle">
+                            <span id="emiDaily">₹725 per day</span> • 
+                            <span id="emiYearly">₹2.61 Lakh per year</span>
+                        </div>
+                    </div>
+                    <div class="result-breakdown">
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">Principal</span>
+                            <span class="breakdown-value" id="principalBreakdown">₹25,00,000</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">Interest</span>
+                            <span class="breakdown-value" id="interestBreakdown">₹27,19,520</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Total Payment Card -->
+                <div class="result-card payment-card">
+                    <div class="result-card-header">
+                        <h3><i class="fas fa-hand-holding-usd"></i> Total Payment</h3>
+                        <div class="result-card-badge success">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                    </div>
+                    <div class="result-main">
+                        <div class="result-amount" id="totalPayment">₹52,19,520</div>
+                        <div class="progress-container">
+                            <div class="progress-labels">
+                                <span>Principal</span>
+                                <span id="interestPercentage">52% Interest</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill principal" id="principalProgress" style="width: 48%"></div>
+                                <div class="progress-fill interest" id="interestProgress" style="width: 52%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interest Card -->
+                <div class="result-card interest-card">
+                    <div class="result-card-header">
+                        <h3><i class="fas fa-chart-bar"></i> Total Interest</h3>
+                        <div class="result-card-badge warning">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                    </div>
+                    <div class="result-main">
+                        <div class="result-amount" id="totalInterest">₹27,19,520</div>
+                        <div class="interest-details">
+                            <div class="detail-item">
+                                <div class="detail-label">Interest Rate</div>
+                                <div class="detail-value" id="effectiveRate">8.5% p.a.</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Tenure</div>
+                                <div class="detail-value" id="totalTenure">240 months</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visualization -->
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3><i class="fas fa-pie-chart"></i> Payment Distribution</h3>
+                        <div class="chart-legend">
+                            <div class="legend-item">
+                                <span class="legend-dot principal"></span>
+                                <span>Principal</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-dot interest"></span>
+                                <span>Interest</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="paymentChart"></canvas>
+                        <div class="chart-center">
+                            <div class="chart-center-value" id="chartPrincipal">48%</div>
+                            <div class="chart-center-label">Principal</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Amortization Preview -->
+                <div class="amortization-card">
+                    <div class="amortization-header">
+                        <h3><i class="fas fa-table"></i> Year-wise Breakdown</h3>
+                        <button class="view-full" id="viewFullTable">
+                            View Full <i class="fas fa-external-link-alt"></i>
+                        </button>
+                    </div>
+                    <div class="amortization-table">
+                        <div class="table-header">
+                            <div>Year</div>
+                            <div>Principal Paid</div>
+                            <div>Interest Paid</div>
+                            <div>Remaining</div>
+                        </div>
+                        <div class="table-body" id="amortizationBody">
+                            <!-- Filled by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h4><i class="fas fa-info-circle"></i> How to Use</h4>
+                    <p>Type directly in input boxes OR use +/- buttons OR sliders to adjust values. All changes update calculations instantly.</p>
+                </div>
+                <div class="footer-actions">
+                    <button class="footer-btn print" id="printBtn">
+                        <i class="fas fa-print"></i> Print
+                    </button>
+                    <button class="footer-btn export" id="exportBtn">
+                        <i class="fas fa-download"></i> Export PDF
+                    </button>
+                </div>
+            </div>
+            <div class="footer-copyright">
+                <p>Loan EMI Calculator v2.0 • EMI = P × r × (1+r)^n / ((1+r)^n - 1)</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="javascript.js"></script>
+</body>
+</html>
